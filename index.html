@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linguistic Analysis - Casey Roche Smith</title>
+    <style>
+        /* Simple, clean styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px auto;
+            max-width: 900px;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fdfdfd;
+        }
+        h1, h2, h3 {
+            color: #111;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        h1 {
+            margin-bottom: 0;
+        }
+        .subtitle {
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        nav {
+            margin: 20px 0;
+            background-color: #eee;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        nav a {
+            margin-right: 20px;
+            text-decoration: none;
+            color: #0000AA;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        .section {
+            margin-bottom: 50px;
+        }
+        code {
+            background-color: #f4f4f4;
+            border: 1px solid #ddd;
+            padding: 2px 4px;
+            font-family: monospace;
+            border-radius: 3px;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border: 1px solid #ddd;
+            overflow-x: auto;
+            border-radius: 4px;
+        }
+        img {
+            max-width: 100%;
+            border: 1px solid #ccc;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            margin: 10px 0;
+        }
+        .insight-box {
+            background-color: #eef7ff;
+            border-left: 5px solid #2c3e50;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        footer {
+            margin-top: 50px;
+            border-top: 2px solid #333;
+            padding-top: 10px;
+            font-size: 0.9em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Phonological Comparison: Natchez vs. Muskogean</h1>
+        <p class="subtitle">Project by Casey Roche Smith</p>
+    </header>
+
+    <nav>
+        <a href="#overview">1. Overview</a>
+        <a href="#dataset">2. Dataset</a>
+        <a href="#methods">3. Methods</a>
+        <a href="#results">4. Interpretation</a>
+    </nav>
+
+    <div id="overview" class="section">
+        <h2>1. Home / Overview</h2>
+        <p><strong>Project Title:</strong> Comparative Analysis of Initial Sounds and Syllable Structure in Natchez and Muskogean Languages</p>
+        <p><strong>Research Question:</strong> Does the Natchez language (a presumed isolate) share phonological patterns with its Muskogean neighbors (Alabama, Muscogee, Choctaw, Chickasaw, Mikasuki)? Specifically, do they start words with the same sounds, and do they have similar word lengths?</p>
+        
+        <h3>Site Outline</h3>
+        <ul>
+            <li><strong>Dataset:</strong> Information on the word lists used.</li>
+            <li><strong>Methods:</strong> How I used Python to analyze the text.</li>
+            <li><strong>Results:</strong> Visualizations and linguistic interpretation.</li>
+        </ul>
+    </div>
+
+    <div id="dataset" class="section">
+        <h2>2. Dataset</h2>
+        <p><strong>Selection:</strong> I used a Swadesh list of basic vocabulary ("water", "fire", "one", "two"). This is standard for linguistic comparison because these words are less likely to be replaced.</p>
+        <p><strong>Details:</strong></p>
+        <ul>
+            <li><strong>Languages:</strong> Natchez, Alabama, Muscogee, Choctaw, Chickasaw, Mikasuki.</li>
+            <li><strong>Size:</strong> About 63 words per language.</li>
+            <li><strong>Source:</strong> Hardcoded directly into the Python script; the data is from proper linguistic studies.</li>
+        </ul>
+        <p><strong>Cleaning Process:</strong></p>
+        <ul>
+            <li>Converted everything to lowercase.</li>
+            <li>Removed extra spaces.</li>
+            <li>Handled missing words (marked as <code>NaN</code> in the data).</li>
+        </ul>
+        <p><strong>Challenges:</strong> The biggest problem was special characters. The data included glottal stops (<code>ʔ</code>) and many accented vowels. My original code failed to count syllables correctly because it didn't recognize letters like <code>ã</code> or <code>ō</code> as vowels.</p>
+    </div>
+
+    <div id="methods" class="section">
+        <h2>3. Methods</h2>
+        <p>I wrote a Python script using <strong>pandas</strong> for data handling and <strong>matplotlib</strong> for graphing.</p>
+
+        <h3>Part A: Initial Sound Similarity</h3>
+        <p>I wrote a function to grab the first letter of every word.</p>
+        <pre>
+def get_initial(word):
+    # Grabs the first character of the string
+    s = str(word).strip()
+    return s[0].lower()
+        </pre>
+        <p>I then compared every language against every other language. If the <code>Choctaw</code> word for "water" started with 'o' and the <code>Chickasaw</code> word for "water" also started with 'o', that counted as a match. I calculated the percentage of matches for all pairs.</p>
+
+        <h3>Part B: Syllable Counting</h3>
+        <p>I estimated word complexity by counting vowels. I created a custom list of every vowel symbol found in the text (including nasals and long vowels) and wrote a loop to count them for every word.</p>
+
+    </div>
+
+    <div id="results" class="section">
+        <h2>4. Results & Interpretation</h2>
+
+        <h3>Figure 1: Initial Sound Similarity Matrix</h3>
+        <p>This heatmap shows how often languages share the same first sound (orthographically).</p>
+        <img src="similarity_matrix.png" alt="Heatmap of language similarity">
+        
+        <h3>Figure 2: Average Syllable Count</h3>
+        <p>This chart estimates the average length of words in each language.</p>
+        <img src="syllable_analysis.png" alt="Bar chart of syllable counts">
+
+        <h3>Detailed Interpretation</h3>
+        <div class="insight-box">
+            <h4>A. Genetic Relation?</h4>
+            <p>The heatmap provides strong visual evidence for the internal cohesion of the Muskogean family, particularly the <strong>Western Branch</strong>. Choctaw and Chickasaw share an exceptionally high percentage of initial sounds (>80%), confirming they are mutually intelligible or closely related. In contrast, <strong>Natchez</strong> appears as a distinct outlier with low similarity scores across the board. This quantitative data supports the consensus that Natchez is either distantly related to Muskogean, or not related at all.</p>
+        </div>
+
+        <div class="insight-box">
+            <h4>B. Morphological Flaws</h4>
+            <p>One potential skew in the data is the presence of fossilized prefixes. For example, if one language retains a noun-marker prefix (e.g., <em>v-</em> or <em>i-</em>) and the sister language has dropped it due to apheresis, my code calculates them as a "mismatch" even if the roots are identical. The relatively lower match rate between the <strong>Eastern Muskogean</strong> languages (Alabama/Mikasuki) and the Western group may be exaggerated by these morphological differences rather than genuine lexical divergence.</p>
+        </div>
+
+        <div class="insight-box">
+            <h4>C. Methodological Constraints (Orthography vs. Phonology)</h4>
+            <p>A significant finding of this project is the limitation of orthographic comparison. Because I compared raw text strings, the script treats spelling conventions as phonological differences. For example:</p>
+            <ul>
+                <li><strong>/k/</strong> might be represented as <code>k</code> in the Natchez data but <code>c</code> in the Muskogean texts.</li>
+                <li><strong>/ʃ/</strong> might be <code>sh</code> in Choctaw but <code>š</code> in Mikasuki.</li>
+            </ul>
+            <p>This suggests that the distance between Natchez and Muskogean in my results might be artificially skewed by the inconsistent spelling standards used by different linguists.</p>
+        </div>
+
+        <h3>Future Research & Next Steps</h3>
+        <p>To improve the accuracy of this phonological analysis, the following steps are necessary:</p>
+        <ol>
+            <li><strong>IPA Normalization:</strong> Convert all word lists into the International Phonetic Alphabet (IPA) to strip away spelling inconsistencies.</li>
+            <li><strong>Levenshtein Distance:</strong> Instead of a binary "Match/No Match" on the first letter, use an edit-distance algorithm to calculate how similar the <em>entire</em> word is. This would catch cognates that have undergone slight sound shifts (e.g., <em>p</em> becoming <em>f</em>).</li>
+            <li><strong>Root Isolation:</strong> preprocess the data to strip common grammatical prefixes before comparison to ensure we are comparing lexical roots.</li>
+        </ol>
+    </div>
+
+    <footer>
+        <p>Casey Smith - December 2025</p>
+    </footer>
+
+</body>
+</html>
